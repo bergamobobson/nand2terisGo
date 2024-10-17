@@ -15,4 +15,5 @@ type Chips interface {
 	Mux16(in1 [16]Bit, in2 [16]Bit, sel Bit) [16]Bit
 	Or8Way(in [8]Bit) Bit
 	Mux4Way16(in1 [16]Bit, in2 [16]Bit, in3 [16]Bit, in4 [16]Bit, sel [2]Bit) [16]Bit
+	Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8 [16]Bit, sel [3]Bit) [16]Bit
 }

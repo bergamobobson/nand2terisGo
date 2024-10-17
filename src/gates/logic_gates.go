@@ -102,3 +102,11 @@ func (lg *LogicGates) Mux4Way16(in1 [16]Bit, in2 [16]Bit, in3 [16]Bit, in4 [16]B
 	temp2 := lg.Mux16(in3, in4, sel[1])
 	return lg.Mux16(temp1, temp2, sel[0])
 }
+
+func (lg *LogicGates) Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8 [16]Bit, sel [3]Bit) [16]Bit {
+
+	tempSelector := [2]Bit{sel[1], sel[2]}
+	temp1 := lg.Mux4Way16(in1, in2, in3, in4, tempSelector)
+	temp2 := lg.Mux4Way16(in5, in6, in7, in8, tempSelector)
+	return lg.Mux16(temp1, temp2, sel[0])
+}

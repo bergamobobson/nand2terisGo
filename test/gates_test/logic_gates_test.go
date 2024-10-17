@@ -394,3 +394,45 @@ func TestOr8Way(t *testing.T) {
 	}
 
 }
+
+func TestMux4Way16(t *testing.T) {
+	lg := &gates.LogicGates{}
+
+	// Test case 1: sel = 00, should select in1
+	in1 := [16]gates.Bit{1: gates.Bit(true)}
+	in2 := [16]gates.Bit{2: gates.Bit(true)}
+	in3 := [16]gates.Bit{3: gates.Bit(true)}
+	in4 := [16]gates.Bit{4: gates.Bit(true)}
+	sel := [2]gates.Bit{gates.Bit(false), gates.Bit(false)}
+
+	expected := in1
+	actual := lg.Mux4Way16(in1, in2, in3, in4, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux4Way16(%v, %v, %v, %v, %v) to equal %v, got %v", in1, in2, in3, in4, sel, expected, actual)
+	}
+
+	// Test case 2: sel = 01, should select in2
+	sel = [2]gates.Bit{gates.Bit(false), gates.Bit(true)}
+	expected = in2
+	actual = lg.Mux4Way16(in1, in2, in3, in4, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux4Way16(%v, %v, %v, %v, %v) to equal %v, got %v", in1, in2, in3, in4, sel, expected, actual)
+	}
+
+	// Test case 3: sel = 10, should select in3
+	sel = [2]gates.Bit{gates.Bit(true), gates.Bit(false)}
+	expected = in3
+	actual = lg.Mux4Way16(in1, in2, in3, in4, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux4Way16(%v, %v, %v, %v, %v) to equal %v, got %v", in1, in2, in3, in4, sel, expected, actual)
+	}
+
+	// Test case 4: sel = 11, should select in4
+	sel = [2]gates.Bit{gates.Bit(true), gates.Bit(true)}
+	expected = in4
+	actual = lg.Mux4Way16(in1, in2, in3, in4, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux4Way16(%v, %v, %v, %v, %v) to equal %v, got %v", in1, in2, in3, in4, sel, expected, actual)
+	}
+
+}

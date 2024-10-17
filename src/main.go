@@ -1,8 +1,19 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"nand2tetris/src/gates"
+)
 
 func main() {
 
-	fmt.Println("Inital Setup")
+	// Create an instance of LogicGates
+	lg := &gates.LogicGates{}
+
+	// Define some Bit values
+	in1 := gates.Bit(true)
+	in2 := gates.Bit(true)
+
+	fmt.Println(lg.Nand(in1, in2))
+
 }

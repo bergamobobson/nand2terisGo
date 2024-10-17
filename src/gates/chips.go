@@ -1,0 +1,6 @@
+// This is an interface containing all the chips that we will build for the hack computer
+package gates
+
+type Chips interface {
+	Nand(in1 Bit, in2 Bit) Bit
+}

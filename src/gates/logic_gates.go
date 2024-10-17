@@ -1,0 +1,19 @@
+package gates
+
+type LogicGates struct{}
+
+type Bit bool
+
+func (b Bit) ToInt() int {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+func (lg *LogicGates) Nand(in1 Bit, in2 Bit) Bit {
+	if in1 && in2 {
+		return false
+	}
+	return true
+}

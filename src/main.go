@@ -11,8 +11,8 @@ func main() {
 	lg := &gates.LogicGates{}
 
 	// Define some Bit values
-	in1 := [16]gates.Bit{1: gates.Bit(true), 10: gates.Bit(true)}
+	in1 := [16]gates.Bit{}
 	in2 := [16]gates.Bit{1: gates.Bit(true), 10: gates.Bit(true)}
-	fmt.Println(lg.And16(in1, in2))
+	fmt.Println(lg.Or16(in1, in2))
 
 }

@@ -72,3 +72,11 @@ func (lg *LogicGates) And16(in1 [16]Bit, in2 [16]Bit) [16]Bit {
 	}
 	return out
 }
+
+func (lg *LogicGates) Or16(in1 [16]Bit, in2 [16]Bit) [16]Bit {
+	out := [16]Bit{}
+	for i := range in1 {
+		out[i] = lg.Or(in1[i], in2[i])
+	}
+	return out
+}

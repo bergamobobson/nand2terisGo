@@ -24,18 +24,18 @@ func (lg *LogicGates) Not(in Bit) Bit {
 	return lg.Nand(in, in)
 }
 
-func (lg *LogicGates) And(in1 Bit, in2 Bit) Bit {
+func (lg *LogicGates) And(in1, in2 Bit) Bit {
 	return lg.Not(lg.Nand(in1, in2))
 }
 
-func (lg *LogicGates) Or(in1 Bit, in2 Bit) Bit {
+func (lg *LogicGates) Or(in1, in2 Bit) Bit {
 	notIn1 := lg.Not(in1)
 	notIn2 := lg.Not(in2)
 	temp := lg.And(notIn1, notIn2)
 	return lg.Not(temp)
 }
 
-func (lg *LogicGates) XOr(in1 Bit, in2 Bit) Bit {
+func (lg *LogicGates) XOr(in1, in2 Bit) Bit {
 	notIn1 := lg.Not(in1)
 	notIn2 := lg.Not(in2)
 
@@ -45,7 +45,7 @@ func (lg *LogicGates) XOr(in1 Bit, in2 Bit) Bit {
 	return lg.Or(temp1, temp2)
 }
 
-func (lg *LogicGates) Mux(in1 Bit, in2 Bit, sel Bit) Bit {
+func (lg *LogicGates) Mux(in1, in2 Bit, sel Bit) Bit {
 	notSel := lg.Not(sel)
 	temp1 := lg.And(in1, notSel)
 	temp2 := lg.And(in2, sel)
@@ -67,7 +67,7 @@ func (lg *LogicGates) Not16(in [16]Bit) [16]Bit {
 	return out
 }
 
-func (lg *LogicGates) And16(in1 [16]Bit, in2 [16]Bit) [16]Bit {
+func (lg *LogicGates) And16(in1, in2 [16]Bit) [16]Bit {
 	out := [16]Bit{}
 	for i := range in1 {
 		out[i] = lg.And(in1[i], in2[i])
@@ -75,7 +75,7 @@ func (lg *LogicGates) And16(in1 [16]Bit, in2 [16]Bit) [16]Bit {
 	return out
 }
 
-func (lg *LogicGates) Or16(in1 [16]Bit, in2 [16]Bit) [16]Bit {
+func (lg *LogicGates) Or16(in1, in2 [16]Bit) [16]Bit {
 	out := [16]Bit{}
 	for i := range in1 {
 		out[i] = lg.Or(in1[i], in2[i])
@@ -83,7 +83,7 @@ func (lg *LogicGates) Or16(in1 [16]Bit, in2 [16]Bit) [16]Bit {
 	return out
 }
 
-func (lg *LogicGates) Mux16(in1 [16]Bit, in2 [16]Bit, sel Bit) [16]Bit {
+func (lg *LogicGates) Mux16(in1, in2 [16]Bit, sel Bit) [16]Bit {
 	out := [16]Bit{}
 	for i := range in1 {
 		out[i] = lg.Mux(in1[i], in2[i], sel)
@@ -99,7 +99,7 @@ func (lg *LogicGates) Or8Way(in [8]Bit) Bit {
 	return temp
 }
 
-func (lg *LogicGates) Mux4Way16(in1 [16]Bit, in2 [16]Bit, in3 [16]Bit, in4 [16]Bit, sel [2]Bit) [16]Bit {
+func (lg *LogicGates) Mux4Way16(in1, in2, in3, in4 [16]Bit, sel [2]Bit) [16]Bit {
 	temp1 := lg.Mux16(in1, in2, sel[1])
 	temp2 := lg.Mux16(in3, in4, sel[1])
 	return lg.Mux16(temp1, temp2, sel[0])
@@ -116,10 +116,8 @@ func (lg *LogicGates) Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8 [16]Bit, 
 func (lg *LogicGates) DMux4Way(in Bit, sel [2]Bit) (Bit, Bit, Bit, Bit) {
 
 	temp1, temp2 := lg.DMux(in, sel[0])
-
 	a, b := lg.DMux(temp1, sel[1])
 	c, d := lg.DMux(temp2, sel[1])
-
 	return a, b, c, d
 
 }

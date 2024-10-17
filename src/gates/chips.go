@@ -7,4 +7,5 @@ type Chips interface {
 	And(in1 Bit, in2 Bit) Bit
 	Or(in1 Bit, in2 Bit) Bit
 	XOr(in1 Bit, in2 Bit) Bit
+	Mux(in1 Bit, in2 Bit, sel Bit) Bit
 }

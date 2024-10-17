@@ -42,3 +42,10 @@ func (lg *LogicGates) XOr(in1 Bit, in2 Bit) Bit {
 
 	return lg.Or(temp1, temp2)
 }
+
+func (lg *LogicGates) Mux(in1 Bit, in2 Bit, sel Bit) Bit {
+	notSel := lg.Not(sel)
+	temp1 := lg.And(in1, notSel)
+	temp2 := lg.And(in2, sel)
+	return lg.Or(temp1, temp2)
+}

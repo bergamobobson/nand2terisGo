@@ -10,4 +10,5 @@ type Chips interface {
 	Mux(in1 Bit, in2 Bit, sel Bit) Bit
 	DMux(in1 Bit, sel Bit) (Bit, Bit)
 	Not16(in [16]Bit) [16]Bit
+	And16(in1 [16]Bit, in2 [16]Bit) [16]Bit
 }

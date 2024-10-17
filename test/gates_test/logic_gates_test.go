@@ -276,7 +276,7 @@ func TestNot16(t *testing.T) {
 	}
 
 	in = [16]gates.Bit{1: gates.Bit(true), 10: gates.Bit(true)}
-	expected = [16]gates.Bit{}
+	expected = [16]gates.Bit{} //this will all be false by default
 	for i := range expected {
 		if i == 1 || i == 10 {
 			continue
@@ -288,5 +288,24 @@ func TestNot16(t *testing.T) {
 	actual = lg.Not16(in)
 	if actual != expected {
 		t.Errorf("Expected Not16(%v) to equal (%v)", in, actual)
+	}
+}
+
+func TestAnd16(t *testing.T) {
+	lg := &gates.LogicGates{}
+	in1 := [16]gates.Bit{}
+	in2 := [16]gates.Bit{1: gates.Bit(true), 10: gates.Bit(true)}
+	expected := [16]gates.Bit{}
+	actual := lg.And16(in1, in2)
+	if actual != expected {
+		t.Errorf("Expected And16(%v, %v) to equal (%v)", in1, in2, actual)
+	}
+
+	in1 = [16]gates.Bit{1: gates.Bit(true), 10: gates.Bit(true)}
+	in2 = [16]gates.Bit{1: gates.Bit(true), 10: gates.Bit(true)}
+	expected = [16]gates.Bit{1: gates.Bit(true), 10: gates.Bit(true)}
+	actual = lg.And16(in1, in2)
+	if actual != expected {
+		t.Errorf("Expected And16(%v, %v) to equal (%v)", in1, in2, actual)
 	}
 }

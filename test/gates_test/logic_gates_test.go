@@ -328,3 +328,43 @@ func TestOr16(t *testing.T) {
 		t.Errorf("Expected Or16(%v, %v) to equal (%v)", in1, in2, actual)
 	}
 }
+
+func TestMux16(t *testing.T) {
+	lg := &gates.LogicGates{}
+
+	// Test case 1: Basic Mux with different values
+	in1 := [16]gates.Bit{0: gates.Bit(false), 1: gates.Bit(true), 2: gates.Bit(false), 3: gates.Bit(true)}
+	in2 := [16]gates.Bit{0: gates.Bit(true), 1: gates.Bit(false), 2: gates.Bit(true), 3: gates.Bit(false)}
+	sel := gates.Bit(false) // select input 'in1'
+	expected := [16]gates.Bit{0: gates.Bit(false), 1: gates.Bit(true), 2: gates.Bit(false), 3: gates.Bit(true)}
+	actual := lg.Mux16(in1, in2, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux16(%v, %v, %v) to equal (%v), but got (%v)", in1, in2, sel, expected, actual)
+	}
+
+	// Test case 2: Selecting input 'in2'
+	sel = gates.Bit(true) // select input 'in2'
+	expected = [16]gates.Bit{0: gates.Bit(true), 1: gates.Bit(false), 2: gates.Bit(true), 3: gates.Bit(false)}
+	actual = lg.Mux16(in1, in2, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux16(%v, %v, %v) to equal (%v), but got (%v)", in1, in2, sel, expected, actual)
+	}
+
+	// Test case 3: All inputs are true
+	in1 = [16]gates.Bit{0: gates.Bit(true), 1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true)}
+	in2 = [16]gates.Bit{0: gates.Bit(true), 1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true)}
+	expected = [16]gates.Bit{0: gates.Bit(true), 1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true)}
+	actual = lg.Mux16(in1, in2, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux16(%v, %v, %v) to equal (%v), but got (%v)", in1, in2, sel, expected, actual)
+	}
+
+	// Test case 4: All inputs are false
+	in1 = [16]gates.Bit{0: gates.Bit(false), 1: gates.Bit(false), 2: gates.Bit(false), 3: gates.Bit(false)}
+	in2 = [16]gates.Bit{0: gates.Bit(false), 1: gates.Bit(false), 2: gates.Bit(false), 3: gates.Bit(false)}
+	expected = [16]gates.Bit{0: gates.Bit(false), 1: gates.Bit(false), 2: gates.Bit(false), 3: gates.Bit(false)}
+	actual = lg.Mux16(in1, in2, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux16(%v, %v, %v) to equal (%v), but got (%v)", in1, in2, sel, expected, actual)
+	}
+}

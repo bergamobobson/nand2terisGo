@@ -80,3 +80,11 @@ func (lg *LogicGates) Or16(in1 [16]Bit, in2 [16]Bit) [16]Bit {
 	}
 	return out
 }
+
+func (lg *LogicGates) Mux16(in1 [16]Bit, in2 [16]Bit, sel Bit) [16]Bit {
+	out := [16]Bit{}
+	for i := range in1 {
+		out[i] = lg.Mux(in1[i], in2[i], sel)
+	}
+	return out
+}

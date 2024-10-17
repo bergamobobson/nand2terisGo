@@ -368,3 +368,29 @@ func TestMux16(t *testing.T) {
 		t.Errorf("Expected Mux16(%v, %v, %v) to equal (%v), but got (%v)", in1, in2, sel, expected, actual)
 	}
 }
+
+func TestOr8Way(t *testing.T) {
+	lg := &gates.LogicGates{}
+
+	in := [8]gates.Bit{0: gates.Bit(false), 1: gates.Bit(true), 2: gates.Bit(false), 3: gates.Bit(true)}
+	expected := gates.Bit(true)
+	actual := lg.Or8Way(in)
+	if actual != expected {
+		t.Errorf("Expected Or8Way(%v) to equal (%v), but got ", in, actual)
+	}
+
+	in = [8]gates.Bit{}
+	expected = gates.Bit(false)
+	actual = lg.Or8Way(in)
+	if actual != expected {
+		t.Errorf("Expected Or8Way(%v) to equal (%v), but got ", in, actual)
+	}
+
+	in = [8]gates.Bit{gates.Bit(true)}
+	expected = gates.Bit(true)
+	actual = lg.Or8Way(in)
+	if actual != expected {
+		t.Errorf("Expected Or8Way(%v) to equal (%v), but got ", in, actual)
+	}
+
+}

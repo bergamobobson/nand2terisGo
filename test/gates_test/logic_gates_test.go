@@ -440,34 +440,133 @@ func TestMux4Way16(t *testing.T) {
 func TestMux8Way16(t *testing.T) {
 	lg := &gates.LogicGates{}
 
-	in1 := [16]gates.Bit{false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false}
-	in2 := [16]gates.Bit{true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true}
-	in3 := [16]gates.Bit{false, false, true, true, false, false, true, true, false, false, true, true, false, false, true, true}
-	in4 := [16]gates.Bit{true, true, false, false, true, true, false, false, true, true, false, false, true, true, false, false}
-	in5 := [16]gates.Bit{true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false}
-	in6 := [16]gates.Bit{false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true}
-	in7 := [16]gates.Bit{true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true}
-	in8 := [16]gates.Bit{false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false}
+	in1 := [16]gates.Bit{}
+	in2 := [16]gates.Bit{1: gates.Bit(true)}
+	in3 := [16]gates.Bit{2: gates.Bit(true), 3: gates.Bit(true)}
+	in4 := [16]gates.Bit{0: gates.Bit(true), 4: gates.Bit(true)}
+	in5 := [16]gates.Bit{0: gates.Bit(true), 2: gates.Bit(true), 4: gates.Bit(true), 6: gates.Bit(true)}
+	in6 := [16]gates.Bit{1: gates.Bit(true), 3: gates.Bit(true), 5: gates.Bit(true), 7: gates.Bit(true)}
+	in7 := [16]gates.Bit{0: gates.Bit(true), 1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true), 4: gates.Bit(true), 5: gates.Bit(true), 6: gates.Bit(true), 7: gates.Bit(true)}
+	in8 := [16]gates.Bit{}
 
-	tests := []struct {
-		sel      [3]gates.Bit
-		expected [16]gates.Bit
-	}{
-		{[3]gates.Bit{false, false, false}, in1}, // Select in1
-		{[3]gates.Bit{false, false, true}, in2},  // Select in2
-		{[3]gates.Bit{false, true, false}, in3},  // Select in3
-		{[3]gates.Bit{false, true, true}, in4},   // Select in4
-		{[3]gates.Bit{true, false, false}, in5},  // Select in5
-		{[3]gates.Bit{true, false, true}, in6},   // Select in6
-		{[3]gates.Bit{true, true, false}, in7},   // Select in7
-		{[3]gates.Bit{true, true, true}, in8},    // Select in8
+	// Test case 1: sel = 000, should select in1
+	sel := [3]gates.Bit{gates.Bit(false), gates.Bit(false), gates.Bit(false)}
+	expected := in1
+	actual := lg.Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux8Way16(%v, %v, %v, %v, %v, %v, %v, %v, %v) to equal %v, got %v", in1, in2, in3, in4, in5, in6, in7, in8, sel, expected, actual)
 	}
 
-	for _, test := range tests {
-		actual := lg.Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8, test.sel)
-		if actual != test.expected {
-			t.Errorf("Expected Mux8Way16(%v, %v, %v, %v, %v, %v, %v, %v, %v) to equal %v, got %v",
-				in1, in2, in3, in4, in5, in6, in7, in8, test.sel, test.expected, actual)
-		}
+	// Test case 2: sel = 001, should select in2
+	sel = [3]gates.Bit{gates.Bit(false), gates.Bit(false), gates.Bit(true)}
+	expected = in2
+	actual = lg.Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux8Way16(%v, %v, %v, %v, %v, %v, %v, %v, %v) to equal %v, got %v", in1, in2, in3, in4, in5, in6, in7, in8, sel, expected, actual)
+	}
+
+	// Test case 3: sel = 010, should select in3
+	sel = [3]gates.Bit{gates.Bit(false), gates.Bit(true), gates.Bit(false)}
+	expected = in3
+	actual = lg.Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux8Way16(%v, %v, %v, %v, %v, %v, %v, %v, %v) to equal %v, got %v", in1, in2, in3, in4, in5, in6, in7, in8, sel, expected, actual)
+	}
+
+	// Test case 4: sel = 011, should select in4
+	sel = [3]gates.Bit{gates.Bit(false), gates.Bit(true), gates.Bit(true)}
+	expected = in4
+	actual = lg.Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux8Way16(%v, %v, %v, %v, %v, %v, %v, %v, %v) to equal %v, got %v", in1, in2, in3, in4, in5, in6, in7, in8, sel, expected, actual)
+	}
+
+	// Test case 5: sel = 100, should select in5
+	sel = [3]gates.Bit{gates.Bit(true), gates.Bit(false), gates.Bit(false)}
+	expected = in5
+	actual = lg.Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux8Way16(%v, %v, %v, %v, %v, %v, %v, %v, %v) to equal %v, got %v", in1, in2, in3, in4, in5, in6, in7, in8, sel, expected, actual)
+	}
+
+	// Test case 6: sel = 101, should select in6
+	sel = [3]gates.Bit{gates.Bit(true), gates.Bit(false), gates.Bit(true)}
+	expected = in6
+	actual = lg.Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux8Way16(%v, %v, %v, %v, %v, %v, %v, %v, %v) to equal %v, got %v", in1, in2, in3, in4, in5, in6, in7, in8, sel, expected, actual)
+	}
+
+	// Test case 7: sel = 110, should select in7
+	sel = [3]gates.Bit{gates.Bit(true), gates.Bit(true), gates.Bit(false)}
+	expected = in7
+	actual = lg.Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux8Way16(%v, %v, %v, %v, %v, %v, %v, %v, %v) to equal %v, got %v", in1, in2, in3, in4, in5, in6, in7, in8, sel, expected, actual)
+	}
+
+	// Test case 8: sel = 111, should select in8
+	sel = [3]gates.Bit{gates.Bit(true), gates.Bit(true), gates.Bit(true)}
+	expected = in8
+	actual = lg.Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8, sel)
+	if actual != expected {
+		t.Errorf("Expected Mux8Way16(%v, %v, %v, %v, %v, %v, %v, %v, %v) to equal %v, got %v", in1, in2, in3, in4, in5, in6, in7, in8, sel, expected, actual)
+	}
+}
+
+func TestDMux4Way(t *testing.T) {
+	lg := &gates.LogicGates{}
+
+	// Test case 1: sel = 00
+	in := gates.Bit(true)
+	sel := [2]gates.Bit{gates.Bit(false), gates.Bit(false)}
+	expectedA := gates.Bit(true)
+	expectedB := gates.Bit(false)
+	expectedC := gates.Bit(false)
+	expectedD := gates.Bit(false)
+
+	a, b, c, d := lg.DMux4Way(in, sel)
+	if a != expectedA || b != expectedB || c != expectedC || d != expectedD {
+		t.Errorf("DMux4Way(%v, %v) = %v, %v, %v, %v; want %v, %v, %v, %v",
+			in, sel, a, b, c, d, expectedA, expectedB, expectedC, expectedD)
+	}
+
+	// Test case 2: sel = 01
+	sel = [2]gates.Bit{gates.Bit(false), gates.Bit(true)}
+	expectedA = gates.Bit(false)
+	expectedB = gates.Bit(true)
+	expectedC = gates.Bit(false)
+	expectedD = gates.Bit(false)
+
+	a, b, c, d = lg.DMux4Way(in, sel)
+	if a != expectedA || b != expectedB || c != expectedC || d != expectedD {
+		t.Errorf("DMux4Way(%v, %v) = %v, %v, %v, %v; want %v, %v, %v, %v",
+			in, sel, a, b, c, d, expectedA, expectedB, expectedC, expectedD)
+	}
+
+	// Test case 3: sel = 10
+	sel = [2]gates.Bit{gates.Bit(true), gates.Bit(false)}
+	expectedA = gates.Bit(false)
+	expectedB = gates.Bit(false)
+	expectedC = gates.Bit(true)
+	expectedD = gates.Bit(false)
+
+	a, b, c, d = lg.DMux4Way(in, sel)
+	if a != expectedA || b != expectedB || c != expectedC || d != expectedD {
+		t.Errorf("DMux4Way(%v, %v) = %v, %v, %v, %v; want %v, %v, %v, %v",
+			in, sel, a, b, c, d, expectedA, expectedB, expectedC, expectedD)
+	}
+
+	// Test case 4: sel = 11
+	sel = [2]gates.Bit{gates.Bit(true), gates.Bit(true)}
+	expectedA = gates.Bit(false)
+	expectedB = gates.Bit(false)
+	expectedC = gates.Bit(false)
+	expectedD = gates.Bit(true)
+
+	a, b, c, d = lg.DMux4Way(in, sel)
+	if a != expectedA || b != expectedB || c != expectedC || d != expectedD {
+		t.Errorf("DMux4Way(%v, %v) = %v, %v, %v, %v; want %v, %v, %v, %v",
+			in, sel, a, b, c, d, expectedA, expectedB, expectedC, expectedD)
 	}
 }

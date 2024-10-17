@@ -110,3 +110,14 @@ func (lg *LogicGates) Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8 [16]Bit, 
 	temp2 := lg.Mux4Way16(in5, in6, in7, in8, tempSelector)
 	return lg.Mux16(temp1, temp2, sel[0])
 }
+
+func (lg *LogicGates) DMux4Way(in Bit, sel [2]Bit) (Bit, Bit, Bit, Bit) {
+
+	temp1, temp2 := lg.DMux(in, sel[0])
+
+	a, b := lg.DMux(temp1, sel[1])
+	c, d := lg.DMux(temp2, sel[1])
+
+	return a, b, c, d
+
+}

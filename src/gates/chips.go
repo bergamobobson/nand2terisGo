@@ -9,4 +9,5 @@ type Chips interface {
 	XOr(in1 Bit, in2 Bit) Bit
 	Mux(in1 Bit, in2 Bit, sel Bit) Bit
 	DMux(in1 Bit, sel Bit) (Bit, Bit)
+	Not16(in [16]Bit) [16]Bit
 }

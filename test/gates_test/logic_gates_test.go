@@ -262,3 +262,31 @@ func TestDMux(t *testing.T) {
 		t.Errorf("Expected DMux(%v, %v) to equal (%v, %v)", in.ToInt(), sel.ToInt(), actual_1.ToInt(), actual_2.ToInt())
 	}
 }
+
+func TestNot16(t *testing.T) {
+	lg := &gates.LogicGates{}
+	in := [16]gates.Bit{}
+	expected := [16]gates.Bit{}
+	for i := range expected {
+		expected[i] = gates.Bit(true)
+	}
+	actual := lg.Not16(in)
+	if actual != expected {
+		t.Errorf("Expected Not16(%v) to equal (%v)", in, actual)
+	}
+
+	in = [16]gates.Bit{1: gates.Bit(true), 10: gates.Bit(true)}
+	expected = [16]gates.Bit{}
+	for i := range expected {
+		if i == 1 || i == 10 {
+			continue
+		}
+		expected[i] = gates.Bit(true)
+
+	}
+
+	actual = lg.Not16(in)
+	if actual != expected {
+		t.Errorf("Expected Not16(%v) to equal (%v)", in, actual)
+	}
+}

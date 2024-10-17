@@ -49,3 +49,10 @@ func (lg *LogicGates) Mux(in1 Bit, in2 Bit, sel Bit) Bit {
 	temp2 := lg.And(in2, sel)
 	return lg.Or(temp1, temp2)
 }
+
+func (lg *LogicGates) DMux(in Bit, sel Bit) (Bit, Bit) {
+	notSel := lg.Not(sel)
+	temp1 := lg.And(in, notSel)
+	temp2 := lg.And(in, sel)
+	return temp1, temp2
+}

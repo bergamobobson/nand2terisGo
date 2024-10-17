@@ -11,10 +11,9 @@ func main() {
 	lg := &gates.LogicGates{}
 
 	// Define some Bit values
-	in1 := gates.Bit(false)
-	in2 := gates.Bit(true)
+	in := gates.Bit(true)
 	sel := gates.Bit(true)
 
-	fmt.Println(lg.Mux(in1, in2, sel).ToInt())
+	fmt.Println(lg.DMux(in, sel))
 
 }

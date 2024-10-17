@@ -11,9 +11,7 @@ func main() {
 	lg := &gates.LogicGates{}
 
 	// Define some Bit values
-	in := gates.Bit(true)
-	sel := gates.Bit(true)
-
-	fmt.Println(lg.DMux(in, sel))
+	in := [16]gates.Bit{1: gates.Bit(true), 10: gates.Bit(true)}
+	fmt.Println(lg.Not16(in))
 
 }

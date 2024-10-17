@@ -56,3 +56,11 @@ func (lg *LogicGates) DMux(in Bit, sel Bit) (Bit, Bit) {
 	temp2 := lg.And(in, sel)
 	return temp1, temp2
 }
+
+func (lg *LogicGates) Not16(in [16]Bit) [16]Bit {
+	out := [16]Bit{}
+	for i := 0; i < len(in); i++ {
+		out[i] = lg.Not(in[i])
+	}
+	return out
+}

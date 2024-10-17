@@ -25,3 +25,10 @@ func (lg *LogicGates) Not(in Bit) Bit {
 func (lg *LogicGates) And(in1 Bit, in2 Bit) Bit {
 	return lg.Not(lg.Nand(in1, in2))
 }
+
+func (lg *LogicGates) Or(in1 Bit, in2 Bit) Bit {
+	notIn1 := lg.Not(in1)
+	notIn2 := lg.Not(in2)
+	temp := lg.And(notIn1, notIn2)
+	return lg.Not(temp)
+}

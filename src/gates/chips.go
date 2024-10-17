@@ -5,4 +5,5 @@ type Chips interface {
 	Nand(in1 Bit, in2 Bit) Bit
 	Not(in Bit) Bit
 	And(in1 Bit, in2 Bit) Bit
+	Or(in1 Bit, in2 Bit) Bit
 }

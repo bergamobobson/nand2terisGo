@@ -436,3 +436,38 @@ func TestMux4Way16(t *testing.T) {
 	}
 
 }
+
+func TestMux8Way16(t *testing.T) {
+	lg := &gates.LogicGates{}
+
+	in1 := [16]gates.Bit{false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false}
+	in2 := [16]gates.Bit{true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true}
+	in3 := [16]gates.Bit{false, false, true, true, false, false, true, true, false, false, true, true, false, false, true, true}
+	in4 := [16]gates.Bit{true, true, false, false, true, true, false, false, true, true, false, false, true, true, false, false}
+	in5 := [16]gates.Bit{true, false, true, false, true, false, true, false, true, false, true, false, true, false, true, false}
+	in6 := [16]gates.Bit{false, true, false, true, false, true, false, true, false, true, false, true, false, true, false, true}
+	in7 := [16]gates.Bit{true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true}
+	in8 := [16]gates.Bit{false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false}
+
+	tests := []struct {
+		sel      [3]gates.Bit
+		expected [16]gates.Bit
+	}{
+		{[3]gates.Bit{false, false, false}, in1}, // Select in1
+		{[3]gates.Bit{false, false, true}, in2},  // Select in2
+		{[3]gates.Bit{false, true, false}, in3},  // Select in3
+		{[3]gates.Bit{false, true, true}, in4},   // Select in4
+		{[3]gates.Bit{true, false, false}, in5},  // Select in5
+		{[3]gates.Bit{true, false, true}, in6},   // Select in6
+		{[3]gates.Bit{true, true, false}, in7},   // Select in7
+		{[3]gates.Bit{true, true, true}, in8},    // Select in8
+	}
+
+	for _, test := range tests {
+		actual := lg.Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8, test.sel)
+		if actual != test.expected {
+			t.Errorf("Expected Mux8Way16(%v, %v, %v, %v, %v, %v, %v, %v, %v) to equal %v, got %v",
+				in1, in2, in3, in4, in5, in6, in7, in8, test.sel, test.expected, actual)
+		}
+	}
+}

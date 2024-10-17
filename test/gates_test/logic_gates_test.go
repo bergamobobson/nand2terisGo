@@ -51,7 +51,7 @@ func TestNot(t *testing.T) {
 	in = gates.Bit(true)
 	actual = lg.Not(in).ToInt()
 	if actual != 0 {
-		t.Errorf("Expected Nand(%v) to equal %v", in.ToInt(), actual)
+		t.Errorf("Expected Not(%v) to equal %v", in.ToInt(), actual)
 	}
 
 }
@@ -64,28 +64,28 @@ func TestAnd(t *testing.T) {
 	in2 := gates.Bit(false)
 	actual := lg.And(in1, in2).ToInt()
 	if actual != 0 {
-		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+		t.Errorf("Expected And(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
 	}
 
 	in1 = gates.Bit(false)
 	in2 = gates.Bit(true)
 	actual = lg.And(in1, in2).ToInt()
 	if actual != 0 {
-		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+		t.Errorf("Expected And(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
 	}
 
 	in1 = gates.Bit(true)
 	in2 = gates.Bit(false)
 	actual = lg.And(in1, in2).ToInt()
 	if actual != 0 {
-		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+		t.Errorf("Expected And(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
 	}
 
 	in1 = gates.Bit(true)
 	in2 = gates.Bit(true)
 	actual = lg.And(in1, in2).ToInt()
 	if actual != 1 {
-		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+		t.Errorf("Expected And(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
 	}
 }
 
@@ -97,28 +97,28 @@ func TestOr(t *testing.T) {
 	in2 := gates.Bit(false)
 	actual := lg.Or(in1, in2).ToInt()
 	if actual != 0 {
-		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+		t.Errorf("Expected Or(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
 	}
 
 	in1 = gates.Bit(false)
 	in2 = gates.Bit(true)
 	actual = lg.Or(in1, in2).ToInt()
 	if actual != 1 {
-		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+		t.Errorf("Expected Or(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
 	}
 
 	in1 = gates.Bit(true)
 	in2 = gates.Bit(false)
 	actual = lg.Or(in1, in2).ToInt()
 	if actual != 1 {
-		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+		t.Errorf("Expected Or(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
 	}
 
 	in1 = gates.Bit(true)
 	in2 = gates.Bit(true)
 	actual = lg.Or(in1, in2).ToInt()
 	if actual != 1 {
-		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+		t.Errorf("Expected Or(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
 	}
 }
 
@@ -130,27 +130,97 @@ func TestXOr(t *testing.T) {
 	in2 := gates.Bit(false)
 	actual := lg.XOr(in1, in2).ToInt()
 	if actual != 0 {
-		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+		t.Errorf("Expected XOr(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
 	}
 
 	in1 = gates.Bit(false)
 	in2 = gates.Bit(true)
 	actual = lg.XOr(in1, in2).ToInt()
 	if actual != 1 {
-		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+		t.Errorf("Expected XOr(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
 	}
 
 	in1 = gates.Bit(true)
 	in2 = gates.Bit(false)
 	actual = lg.XOr(in1, in2).ToInt()
 	if actual != 1 {
-		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+		t.Errorf("Expected XOr(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
 	}
 
 	in1 = gates.Bit(true)
 	in2 = gates.Bit(true)
 	actual = lg.XOr(in1, in2).ToInt()
 	if actual != 0 {
-		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+		t.Errorf("Expected XOr(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
 	}
+}
+
+func TestMux(t *testing.T) {
+
+	lg := &gates.LogicGates{}
+
+	in1 := gates.Bit(false)
+	in2 := gates.Bit(false)
+	sel := gates.Bit(false)
+	actual := lg.Mux(in1, in2, sel).ToInt()
+	if actual != in1.ToInt() {
+		t.Errorf("Expected Mux(%v, %v, %v) to equal %v", in1.ToInt(), in2.ToInt(), sel.ToInt(), actual)
+	}
+
+	in1 = gates.Bit(true)
+	in2 = gates.Bit(false)
+	sel = gates.Bit(false)
+	actual = lg.Mux(in1, in2, sel).ToInt()
+	if actual != in1.ToInt() {
+		t.Errorf("Expected Mux(%v, %v, %v) to equal %v", in1.ToInt(), in2.ToInt(), sel.ToInt(), actual)
+	}
+
+	in1 = gates.Bit(false)
+	in2 = gates.Bit(true)
+	sel = gates.Bit(false)
+	actual = lg.Mux(in1, in2, sel).ToInt()
+	if actual != in1.ToInt() {
+		t.Errorf("Expected Mux(%v, %v, %v) to equal %v", in1.ToInt(), in2.ToInt(), sel.ToInt(), actual)
+	}
+
+	in1 = gates.Bit(true)
+	in2 = gates.Bit(true)
+	sel = gates.Bit(false)
+	actual = lg.Mux(in1, in2, sel).ToInt()
+	if actual != in1.ToInt() {
+		t.Errorf("Expected Mux(%v, %v, %v) to equal %v", in1.ToInt(), in2.ToInt(), sel.ToInt(), actual)
+	}
+
+	in1 = gates.Bit(false)
+	in2 = gates.Bit(false)
+	sel = gates.Bit(true)
+	actual = lg.Mux(in1, in2, sel).ToInt()
+	if actual != in2.ToInt() {
+		t.Errorf("Expected Mux(%v, %v, %v) to equal %v", in1.ToInt(), in2.ToInt(), sel.ToInt(), actual)
+	}
+
+	in1 = gates.Bit(false)
+	in2 = gates.Bit(true)
+	sel = gates.Bit(true)
+	actual = lg.Mux(in1, in2, sel).ToInt()
+	if actual != in2.ToInt() {
+		t.Errorf("Expected Mux(%v, %v, %v) to equal %v", in1.ToInt(), in2.ToInt(), sel.ToInt(), actual)
+	}
+
+	in1 = gates.Bit(true)
+	in2 = gates.Bit(false)
+	sel = gates.Bit(true)
+	actual = lg.Mux(in1, in2, sel).ToInt()
+	if actual != in2.ToInt() {
+		t.Errorf("Expected Mux(%v, %v, %v) to equal %v", in1.ToInt(), in2.ToInt(), sel.ToInt(), actual)
+	}
+
+	in1 = gates.Bit(true)
+	in2 = gates.Bit(true)
+	sel = gates.Bit(true)
+	actual = lg.Mux(in1, in2, sel).ToInt()
+	if actual != in2.ToInt() {
+		t.Errorf("Expected Mux(%v, %v, %v) to equal %v", in1.ToInt(), in2.ToInt(), sel.ToInt(), actual)
+	}
+
 }

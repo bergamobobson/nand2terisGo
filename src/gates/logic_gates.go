@@ -88,3 +88,11 @@ func (lg *LogicGates) Mux16(in1 [16]Bit, in2 [16]Bit, sel Bit) [16]Bit {
 	}
 	return out
 }
+
+func (lg *LogicGates) Or8Way(in [8]Bit) Bit {
+	var temp Bit = lg.Or(in[0], in[1])
+	for i := 2; i < len(in); i++ {
+		temp = lg.Or(in[i], temp)
+	}
+	return temp
+}

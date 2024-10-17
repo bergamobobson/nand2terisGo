@@ -12,8 +12,8 @@ func main() {
 
 	// Define some Bit values
 	in := gates.Bit(true)
-	sel := [2]gates.Bit{gates.Bit(false), gates.Bit(true)}
+	sel := [3]gates.Bit{gates.Bit(false), gates.Bit(false), gates.Bit(false)}
 
-	fmt.Println(lg.DMux4Way(in, sel))
+	fmt.Println(lg.DMux8Way(in, sel))
 
 }

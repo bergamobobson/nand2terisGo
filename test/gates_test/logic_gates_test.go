@@ -570,3 +570,112 @@ func TestDMux4Way(t *testing.T) {
 			in, sel, a, b, c, d, expectedA, expectedB, expectedC, expectedD)
 	}
 }
+
+func TestDMux8Way(t *testing.T) {
+	lg := &gates.LogicGates{}
+
+	// Test case 1: sel = 000, should output (true, false, false, false, false, false, false, false)
+	in := gates.Bit(true)
+	sel := [3]gates.Bit{gates.Bit(false), gates.Bit(false), gates.Bit(false)}
+
+	a, b, c, d, e, f, g, h := lg.DMux8Way(in, sel)
+	if a != gates.Bit(true) || b != gates.Bit(false) || c != gates.Bit(false) ||
+		d != gates.Bit(false) || e != gates.Bit(false) || f != gates.Bit(false) ||
+		g != gates.Bit(false) || h != gates.Bit(false) {
+		t.Errorf("DMux8Way(%v, %v) = %v, %v, %v, %v, %v, %v, %v, %v; want %v, %v, %v, %v, %v, %v, %v, %v",
+			in, sel, a, b, c, d, e, f, g, h,
+			gates.Bit(true), gates.Bit(false), gates.Bit(false), gates.Bit(false),
+			gates.Bit(false), gates.Bit(false), gates.Bit(false), gates.Bit(false))
+	}
+
+	// Test case 2: sel = 001, should output (false, true, false, false, false, false, false, false)
+	sel = [3]gates.Bit{gates.Bit(false), gates.Bit(false), gates.Bit(true)}
+
+	a, b, c, d, e, f, g, h = lg.DMux8Way(in, sel)
+	if a != gates.Bit(false) || b != gates.Bit(true) || c != gates.Bit(false) ||
+		d != gates.Bit(false) || e != gates.Bit(false) || f != gates.Bit(false) ||
+		g != gates.Bit(false) || h != gates.Bit(false) {
+		t.Errorf("DMux8Way(%v, %v) = %v, %v, %v, %v, %v, %v, %v, %v; want %v, %v, %v, %v, %v, %v, %v, %v",
+			in, sel, a, b, c, d, e, f, g, h,
+			gates.Bit(false), gates.Bit(true), gates.Bit(false), gates.Bit(false),
+			gates.Bit(false), gates.Bit(false), gates.Bit(false), gates.Bit(false))
+	}
+
+	// Test case 3: sel = 010, should output (false, false, true, false, false, false, false, false)
+	sel = [3]gates.Bit{gates.Bit(false), gates.Bit(true), gates.Bit(false)}
+
+	a, b, c, d, e, f, g, h = lg.DMux8Way(in, sel)
+	if a != gates.Bit(false) || b != gates.Bit(false) || c != gates.Bit(true) ||
+		d != gates.Bit(false) || e != gates.Bit(false) || f != gates.Bit(false) ||
+		g != gates.Bit(false) || h != gates.Bit(false) {
+		t.Errorf("DMux8Way(%v, %v) = %v, %v, %v, %v, %v, %v, %v, %v; want %v, %v, %v, %v, %v, %v, %v, %v",
+			in, sel, a, b, c, d, e, f, g, h,
+			gates.Bit(false), gates.Bit(false), gates.Bit(true), gates.Bit(false),
+			gates.Bit(false), gates.Bit(false), gates.Bit(false), gates.Bit(false))
+	}
+
+	// Test case 4: sel = 011, should output (false, false, false, true, false, false, false, false)
+	sel = [3]gates.Bit{gates.Bit(false), gates.Bit(true), gates.Bit(true)}
+
+	a, b, c, d, e, f, g, h = lg.DMux8Way(in, sel)
+	if a != gates.Bit(false) || b != gates.Bit(false) || c != gates.Bit(false) ||
+		d != gates.Bit(true) || e != gates.Bit(false) || f != gates.Bit(false) ||
+		g != gates.Bit(false) || h != gates.Bit(false) {
+		t.Errorf("DMux8Way(%v, %v) = %v, %v, %v, %v, %v, %v, %v, %v; want %v, %v, %v, %v, %v, %v, %v, %v",
+			in, sel, a, b, c, d, e, f, g, h,
+			gates.Bit(false), gates.Bit(false), gates.Bit(false), gates.Bit(true),
+			gates.Bit(false), gates.Bit(false), gates.Bit(false), gates.Bit(false))
+	}
+
+	// Test case 5: sel = 100, should output (false, false, false, false, true, false, false, false)
+	sel = [3]gates.Bit{gates.Bit(true), gates.Bit(false), gates.Bit(false)}
+
+	a, b, c, d, e, f, g, h = lg.DMux8Way(in, sel)
+	if a != gates.Bit(false) || b != gates.Bit(false) || c != gates.Bit(false) ||
+		d != gates.Bit(false) || e != gates.Bit(true) || f != gates.Bit(false) ||
+		g != gates.Bit(false) || h != gates.Bit(false) {
+		t.Errorf("DMux8Way(%v, %v) = %v, %v, %v, %v, %v, %v, %v, %v; want %v, %v, %v, %v, %v, %v, %v, %v",
+			in, sel, a, b, c, d, e, f, g, h,
+			gates.Bit(false), gates.Bit(false), gates.Bit(false), gates.Bit(false),
+			gates.Bit(true), gates.Bit(false), gates.Bit(false), gates.Bit(false))
+	}
+
+	// Test case 6: sel = 101, should output (false, false, false, false, false, true, false, false)
+	sel = [3]gates.Bit{gates.Bit(true), gates.Bit(false), gates.Bit(true)}
+
+	a, b, c, d, e, f, g, h = lg.DMux8Way(in, sel)
+	if a != gates.Bit(false) || b != gates.Bit(false) || c != gates.Bit(false) ||
+		d != gates.Bit(false) || e != gates.Bit(false) || f != gates.Bit(true) ||
+		g != gates.Bit(false) || h != gates.Bit(false) {
+		t.Errorf("DMux8Way(%v, %v) = %v, %v, %v, %v, %v, %v, %v, %v; want %v, %v, %v, %v, %v, %v, %v, %v",
+			in, sel, a, b, c, d, e, f, g, h,
+			gates.Bit(false), gates.Bit(false), gates.Bit(false), gates.Bit(false),
+			gates.Bit(false), gates.Bit(true), gates.Bit(false), gates.Bit(false))
+	}
+
+	// Test case 7: sel = 110, should output (false, false, false, false, false, false, true, false)
+	sel = [3]gates.Bit{gates.Bit(true), gates.Bit(true), gates.Bit(false)}
+
+	a, b, c, d, e, f, g, h = lg.DMux8Way(in, sel)
+	if a != gates.Bit(false) || b != gates.Bit(false) || c != gates.Bit(false) ||
+		d != gates.Bit(false) || e != gates.Bit(false) || f != gates.Bit(false) ||
+		g != gates.Bit(true) || h != gates.Bit(false) {
+		t.Errorf("DMux8Way(%v, %v) = %v, %v, %v, %v, %v, %v, %v, %v; want %v, %v, %v, %v, %v, %v, %v, %v",
+			in, sel, a, b, c, d, e, f, g, h,
+			gates.Bit(false), gates.Bit(false), gates.Bit(false), gates.Bit(false),
+			gates.Bit(false), gates.Bit(false), gates.Bit(true), gates.Bit(false))
+	}
+
+	// Test case 8: sel = 111, should output (false, false, false, false, false, false, false, true)
+	sel = [3]gates.Bit{gates.Bit(true), gates.Bit(true), gates.Bit(true)}
+
+	a, b, c, d, e, f, g, h = lg.DMux8Way(in, sel)
+	if a != gates.Bit(false) || b != gates.Bit(false) || c != gates.Bit(false) ||
+		d != gates.Bit(false) || e != gates.Bit(false) || f != gates.Bit(false) ||
+		g != gates.Bit(false) || h != gates.Bit(true) {
+		t.Errorf("DMux8Way(%v, %v) = %v, %v, %v, %v, %v, %v, %v, %v; want %v, %v, %v, %v, %v, %v, %v, %v",
+			in, sel, a, b, c, d, e, f, g, h,
+			gates.Bit(false), gates.Bit(false), gates.Bit(false), gates.Bit(false),
+			gates.Bit(false), gates.Bit(false), gates.Bit(false), gates.Bit(true))
+	}
+}

@@ -11,6 +11,8 @@ func (b Bit) ToInt() int {
 	return 0
 }
 
+//In the book the direction is <-- n, n-1,....0 the normal hardware posion LSB....MSB (will be important when dealing with array)
+
 func (lg *LogicGates) Nand(in1 Bit, in2 Bit) Bit {
 	if in1 && in2 {
 		return false
@@ -105,7 +107,7 @@ func (lg *LogicGates) Mux4Way16(in1 [16]Bit, in2 [16]Bit, in3 [16]Bit, in4 [16]B
 
 func (lg *LogicGates) Mux8Way16(in1, in2, in3, in4, in5, in6, in7, in8 [16]Bit, sel [3]Bit) [16]Bit {
 
-	tempSelector := [2]Bit{sel[1], sel[2]}
+	tempSelector := [2]Bit{sel[1], sel[2]} //the order matters
 	temp1 := lg.Mux4Way16(in1, in2, in3, in4, tempSelector)
 	temp2 := lg.Mux4Way16(in5, in6, in7, in8, tempSelector)
 	return lg.Mux16(temp1, temp2, sel[0])
@@ -119,5 +121,17 @@ func (lg *LogicGates) DMux4Way(in Bit, sel [2]Bit) (Bit, Bit, Bit, Bit) {
 	c, d := lg.DMux(temp2, sel[1])
 
 	return a, b, c, d
+
+}
+
+func (lg *LogicGates) DMux8Way(in Bit, sel [3]Bit) (Bit, Bit, Bit, Bit, Bit, Bit, Bit, Bit) {
+
+	temp1, temp2 := lg.DMux(in, sel[0])
+
+	tempSelector := [2]Bit{sel[1], sel[2]}
+	a, b, c, d := lg.DMux4Way(temp1, tempSelector)
+	e, f, g, h := lg.DMux4Way(temp2, tempSelector)
+
+	return a, b, c, d, e, f, g, h
 
 }

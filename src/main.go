@@ -12,8 +12,8 @@ func main() {
 
 	// Define some Bit values
 	in1 := gates.Bit(false)
-	in2 := gates.Bit(true)
+	in2 := gates.Bit(false)
 
-	fmt.Println(lg.Or(in1, in2).ToInt())
+	fmt.Println(lg.XOr(in1, in2).ToInt())
 
 }

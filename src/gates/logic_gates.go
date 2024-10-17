@@ -32,3 +32,13 @@ func (lg *LogicGates) Or(in1 Bit, in2 Bit) Bit {
 	temp := lg.And(notIn1, notIn2)
 	return lg.Not(temp)
 }
+
+func (lg *LogicGates) XOr(in1 Bit, in2 Bit) Bit {
+	notIn1 := lg.Not(in1)
+	notIn2 := lg.Not(in2)
+
+	temp1 := lg.And(in1, notIn2)
+	temp2 := lg.And(notIn1, in2)
+
+	return lg.Or(temp1, temp2)
+}

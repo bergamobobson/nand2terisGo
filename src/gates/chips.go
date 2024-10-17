@@ -6,4 +6,5 @@ type Chips interface {
 	Not(in Bit) Bit
 	And(in1 Bit, in2 Bit) Bit
 	Or(in1 Bit, in2 Bit) Bit
+	XOr(in1 Bit, in2 Bit) Bit
 }

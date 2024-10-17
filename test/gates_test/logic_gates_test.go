@@ -55,3 +55,36 @@ func TestNot(t *testing.T) {
 	}
 
 }
+
+func TestAnd(t *testing.T) {
+
+	lg := &gates.LogicGates{}
+
+	in1 := gates.Bit(false)
+	in2 := gates.Bit(false)
+	actual := lg.And(in1, in2).ToInt()
+	if actual != 0 {
+		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+	}
+
+	in1 = gates.Bit(false)
+	in2 = gates.Bit(true)
+	actual = lg.And(in1, in2).ToInt()
+	if actual != 0 {
+		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+	}
+
+	in1 = gates.Bit(true)
+	in2 = gates.Bit(false)
+	actual = lg.And(in1, in2).ToInt()
+	if actual != 0 {
+		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+	}
+
+	in1 = gates.Bit(true)
+	in2 = gates.Bit(true)
+	actual = lg.And(in1, in2).ToInt()
+	if actual != 1 {
+		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
+	}
+}

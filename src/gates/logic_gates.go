@@ -21,3 +21,7 @@ func (lg *LogicGates) Nand(in1 Bit, in2 Bit) Bit {
 func (lg *LogicGates) Not(in Bit) Bit {
 	return lg.Nand(in, in)
 }
+
+func (lg *LogicGates) And(in1 Bit, in2 Bit) Bit {
+	return lg.Not(lg.Nand(in1, in2))
+}

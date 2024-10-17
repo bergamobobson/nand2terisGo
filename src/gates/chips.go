@@ -8,4 +8,5 @@ type Chips interface {
 	Or(in1 Bit, in2 Bit) Bit
 	XOr(in1 Bit, in2 Bit) Bit
 	Mux(in1 Bit, in2 Bit, sel Bit) Bit
+	DMux(in1 Bit, sel Bit) (Bit, Bit)
 }

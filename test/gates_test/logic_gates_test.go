@@ -1,6 +1,7 @@
 package gatestest
 
 import (
+	"fmt"
 	"nand2tetris/src/gates"
 	"testing"
 )
@@ -223,4 +224,41 @@ func TestMux(t *testing.T) {
 		t.Errorf("Expected Mux(%v, %v, %v) to equal %v", in1.ToInt(), in2.ToInt(), sel.ToInt(), actual)
 	}
 
+}
+
+func TestDMux(t *testing.T) {
+
+	lg := &gates.LogicGates{}
+
+	in := gates.Bit(false)
+	sel := gates.Bit(false)
+	actual_1, actual_2 := lg.DMux(in, sel)
+	fmt.Println(actual_2.ToInt(), "Hi")
+	if actual_1 != in || actual_2.ToInt() != 0 {
+		t.Errorf("Expected DMux(%v, %v) to equal (%v, %v)", in.ToInt(), sel.ToInt(), actual_1.ToInt(), actual_2.ToInt())
+	}
+
+	in = gates.Bit(true)
+	sel = gates.Bit(false)
+	actual_1, actual_2 = lg.DMux(in, sel)
+	fmt.Println(actual_2.ToInt(), "Hi")
+	if actual_1 != in || actual_2.ToInt() != 0 {
+		t.Errorf("Expected DMux(%v, %v) to equal (%v, %v)", in.ToInt(), sel.ToInt(), actual_1.ToInt(), actual_2.ToInt())
+	}
+
+	in = gates.Bit(false)
+	sel = gates.Bit(true)
+	actual_1, actual_2 = lg.DMux(in, sel)
+	fmt.Println(actual_2.ToInt(), "Hi")
+	if actual_1.ToInt() != 0 || actual_2 != in {
+		t.Errorf("Expected DMux(%v, %v) to equal (%v, %v)", in.ToInt(), sel.ToInt(), actual_1.ToInt(), actual_2.ToInt())
+	}
+
+	in = gates.Bit(true)
+	sel = gates.Bit(true)
+	actual_1, actual_2 = lg.DMux(in, sel)
+	fmt.Println(actual_2.ToInt(), "Hi")
+	if actual_1.ToInt() != 0 || actual_2 != in {
+		t.Errorf("Expected DMux(%v, %v) to equal (%v, %v)", in.ToInt(), sel.ToInt(), actual_1.ToInt(), actual_2.ToInt())
+	}
 }

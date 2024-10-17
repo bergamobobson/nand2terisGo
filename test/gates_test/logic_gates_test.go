@@ -37,3 +37,21 @@ func TestNand(t *testing.T) {
 		t.Errorf("Expected Nand(%v, %v) to equal %v", in1.ToInt(), in2.ToInt(), actual)
 	}
 }
+
+func TestNot(t *testing.T) {
+
+	lg := &gates.LogicGates{}
+
+	in := gates.Bit(false)
+	actual := lg.Not(in).ToInt()
+	if actual != 1 {
+		t.Errorf("Expected Not(%v) to equal %v", in.ToInt(), actual)
+	}
+
+	in = gates.Bit(true)
+	actual = lg.Not(in).ToInt()
+	if actual != 0 {
+		t.Errorf("Expected Nand(%v) to equal %v", in.ToInt(), actual)
+	}
+
+}

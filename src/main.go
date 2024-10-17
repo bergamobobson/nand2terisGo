@@ -11,9 +11,8 @@ func main() {
 	lg := &gates.LogicGates{}
 
 	// Define some Bit values
-	in1 := gates.Bit(true)
-	in2 := gates.Bit(true)
+	in := gates.Bit(false)
 
-	fmt.Println(lg.Nand(in1, in2))
+	fmt.Println(lg.Not(in).ToInt())
 
 }

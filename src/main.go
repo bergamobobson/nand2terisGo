@@ -9,10 +9,11 @@ import (
 func main() {
 
 	// Create an instance of LogicGates
-	in1 := gates.Bit(false)
-	in2 := gates.Bit(false)
+	in1 := gates.Bit(true)
+	in2 := gates.Bit(true)
+	carry := gates.Bit(true)
 
 	alu := &alu.ALU{}
-	fmt.Println(alu.HalfAdder(in1, in2))
+	fmt.Println(alu.FullAdder(in1, in2, carry))
 
 }

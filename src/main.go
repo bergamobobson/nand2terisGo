@@ -2,18 +2,17 @@ package main
 
 import (
 	"fmt"
+	"nand2tetris/src/alu"
 	"nand2tetris/src/gates"
 )
 
 func main() {
 
 	// Create an instance of LogicGates
-	lg := &gates.LogicGates{}
+	in1 := gates.Bit(false)
+	in2 := gates.Bit(false)
 
-	// Define some Bit values
-	in := gates.Bit(true)
-	sel := [3]gates.Bit{gates.Bit(false), gates.Bit(false), gates.Bit(false)}
-
-	fmt.Println(lg.DMux8Way(in, sel))
+	alu := &alu.ALU{}
+	fmt.Println(alu.HalfAdder(in1, in2))
 
 }

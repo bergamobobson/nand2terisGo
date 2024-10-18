@@ -35,3 +35,8 @@ func (al *ALU) Add16(in1, in2 [16]gates.Bit) [16]gates.Bit {
 	}
 	return out
 }
+
+func (al *ALU) Inc16(in [16]gates.Bit) [16]gates.Bit {
+	one := [16]gates.Bit{15: gates.Bit(true)}
+	return al.Add16(in, one)
+}

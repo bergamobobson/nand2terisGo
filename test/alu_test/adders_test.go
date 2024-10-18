@@ -153,3 +153,46 @@ func TestAdd16(t *testing.T) {
 	}
 
 }
+
+func TestInc16(t *testing.T) {
+	al := &alu.ALU{}
+
+	// Test case 1: Adding two arrays of zeros
+	in := [16]gates.Bit{}
+	expected := [16]gates.Bit{15: gates.Bit(true)}
+	actual := al.Inc16(in)
+	if actual != expected {
+		t.Errorf("Expected Inc16(%v) = %v, got %v", in, expected, actual)
+	}
+
+	// Test case 2: Adding two arrays with different bits
+	in = [16]gates.Bit{0: gates.Bit(true), 2: gates.Bit(true)} // 1010 (binary)
+
+	expected = [16]gates.Bit{0: gates.Bit(true), 2: gates.Bit(true), 15: gates.Bit(true)}
+	actual = al.Inc16(in)
+	if actual != expected {
+		t.Errorf("Expected Inc16(%v) = %v, got %v", in, expected, actual)
+	}
+
+	// Test case 3: Adding arrays where carry will propagate
+	in = [16]gates.Bit{15: gates.Bit(true)}
+	expected = [16]gates.Bit{14: gates.Bit(true)}
+	actual = al.Inc16(in)
+	if actual != expected {
+		t.Errorf("Expected Inc16(%v) = %v, got %v", in, expected, actual)
+	}
+
+	// Test case 4: Adding maximum possible value with 1
+	in = [16]gates.Bit{
+		0: gates.Bit(true), 1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true),
+		4: gates.Bit(true), 5: gates.Bit(true), 6: gates.Bit(true), 7: gates.Bit(true),
+		8: gates.Bit(true), 9: gates.Bit(true), 10: gates.Bit(true), 11: gates.Bit(true),
+		12: gates.Bit(true), 13: gates.Bit(true), 14: gates.Bit(true), 15: gates.Bit(true),
+	}
+	expected = [16]gates.Bit{} // Result should be 0000...0000 (wrap around)
+	actual = al.Inc16(in)
+	if actual != expected {
+		t.Errorf("Expected Inc16(%v) = %v, got %v", in, expected, actual)
+	}
+
+}

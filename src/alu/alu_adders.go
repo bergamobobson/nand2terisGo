@@ -1,6 +1,8 @@
 package alu
 
-import "nand2tetris/src/gates"
+import (
+	"nand2tetris/src/gates"
+)
 
 type ALU struct{}
 
@@ -18,4 +20,18 @@ func (al *ALU) FullAdder(in1, in2, carry gates.Bit) (gates.Bit, gates.Bit) {
 	final_carry := lg.Or(carry1, carry2)
 
 	return sum, final_carry
+}
+
+func (al *ALU) Add16(in1, in2 [16]gates.Bit) [16]gates.Bit {
+	out := [16]gates.Bit{}
+
+	sum0, carry := al.HalfAdder(in1[15], in2[15])
+	out[15] = sum0
+
+	for i := 14; i >= 0; i-- {
+		sumi, ci := al.FullAdder(in1[i], in2[i], carry)
+		out[i] = sumi
+		carry = ci
+	}
+	return out
 }

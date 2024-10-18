@@ -105,3 +105,51 @@ func TestFullAdder(t *testing.T) {
 			in1, in2, carry, expectedSum, expectedCarry, actualSum, actualCarry)
 	}
 }
+
+func TestAdd16(t *testing.T) {
+	al := &alu.ALU{}
+
+	// Test case 1: Adding two arrays of zeros
+	in1 := [16]gates.Bit{}
+	in2 := [16]gates.Bit{}
+	expected := [16]gates.Bit{}
+	actual := al.Add16(in1, in2)
+	if actual != expected {
+		t.Errorf("Expected Add16(%v, %v) = %v, got %v", in1, in2, expected, actual)
+	}
+
+	// Test case 2: Adding two arrays with different bits
+	in1 = [16]gates.Bit{0: gates.Bit(true), 2: gates.Bit(true)} // 1010 (binary)
+	in2 = [16]gates.Bit{1: gates.Bit(true), 2: gates.Bit(true)} // 0110 (binary)
+
+	expected = [16]gates.Bit{}
+	actual = al.Add16(in1, in2)
+	if actual != expected {
+		t.Errorf("Expected Add16(%v, %v) = %v, got %v", in1, in2, expected, actual)
+	}
+
+	// Test case 3: Adding arrays where carry will propagate
+	in1 = [16]gates.Bit{0: gates.Bit(true), 1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true)} // 1111 (binary)
+	in2 = [16]gates.Bit{0: gates.Bit(true)}                                                             // 0001 (binary)
+
+	expected = [16]gates.Bit{1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true)} // 10000 (binary)
+	actual = al.Add16(in1, in2)
+	if actual != expected {
+		t.Errorf("Expected Add16(%v, %v) = %v, got %v", in1, in2, expected, actual)
+	}
+
+	// Test case 4: Adding maximum possible value with 1
+	in1 = [16]gates.Bit{
+		0: gates.Bit(true), 1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true),
+		4: gates.Bit(true), 5: gates.Bit(true), 6: gates.Bit(true), 7: gates.Bit(true),
+		8: gates.Bit(true), 9: gates.Bit(true), 10: gates.Bit(true), 11: gates.Bit(true),
+		12: gates.Bit(true), 13: gates.Bit(true), 14: gates.Bit(true), 15: gates.Bit(true),
+	}
+	in2 = [16]gates.Bit{15: gates.Bit(true)} // Adding 1
+	expected = [16]gates.Bit{}               // Result should be 0000...0000 (wrap around)
+	actual = al.Add16(in1, in2)
+	if actual != expected {
+		t.Errorf("Expected Add16(%v, %v) = %v, got %v", in1, in2, expected, actual)
+	}
+
+}

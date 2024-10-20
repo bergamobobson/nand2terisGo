@@ -196,3 +196,58 @@ func TestInc16(t *testing.T) {
 	}
 
 }
+
+func TestALUChip(t *testing.T) {
+	al := &alu.ALU{}
+
+	// Test case 1
+	x := [16]gates.Bit{}
+	y := [16]gates.Bit{0: gates.Bit(true), 1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true), 4: gates.Bit(true), 5: gates.Bit(true), 6: gates.Bit(true), 7: gates.Bit(true), 8: gates.Bit(true), 9: gates.Bit(true), 10: gates.Bit(true), 11: gates.Bit(true), 12: gates.Bit(true), 13: gates.Bit(true), 14: gates.Bit(true), 15: gates.Bit(true)} // y = 1111111111111111
+	zx, nx, zy, ny, f, no := gates.Bit(true), gates.Bit(false), gates.Bit(true), gates.Bit(false), gates.Bit(true), gates.Bit(false)
+	expectedOut := [16]gates.Bit{} // Expected output: 0000000000000000
+	actualOut, _, _ := al.ALUChip(x, y, zx, nx, zy, ny, f, no)
+	if actualOut != expectedOut {
+		t.Errorf("Test case 1 failed: Expected ALUChip out = %v, got %v", expectedOut, actualOut)
+	}
+
+	// Test case 2
+	x = [16]gates.Bit{}
+	y = [16]gates.Bit{0: gates.Bit(true), 1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true), 4: gates.Bit(true), 5: gates.Bit(true), 6: gates.Bit(true), 7: gates.Bit(true), 8: gates.Bit(true), 9: gates.Bit(true), 10: gates.Bit(true), 11: gates.Bit(true), 12: gates.Bit(true), 13: gates.Bit(true), 14: gates.Bit(true), 15: gates.Bit(true)} // y = 1111111111111111
+	zx, nx, zy, ny, f, no = gates.Bit(true), gates.Bit(true), gates.Bit(true), gates.Bit(true), gates.Bit(true), gates.Bit(true)
+	expectedOut = [16]gates.Bit{15: gates.Bit(true)} // Expected output: 0000000000000001
+	actualOut, _, _ = al.ALUChip(x, y, zx, nx, zy, ny, f, no)
+	if actualOut != expectedOut {
+		t.Errorf("Test case 2 failed: Expected ALUChip out = %v, got %v", expectedOut, actualOut)
+	}
+
+	// Test case 3
+	x = [16]gates.Bit{}
+	y = [16]gates.Bit{0: gates.Bit(true), 1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true), 4: gates.Bit(true), 5: gates.Bit(true), 6: gates.Bit(true), 7: gates.Bit(true), 8: gates.Bit(true), 9: gates.Bit(true), 10: gates.Bit(true), 11: gates.Bit(true), 12: gates.Bit(true), 13: gates.Bit(true), 14: gates.Bit(true), 15: gates.Bit(true)} // y = 1111111111111111
+	zx, nx, zy, ny, f, no = gates.Bit(true), gates.Bit(true), gates.Bit(true), gates.Bit(false), gates.Bit(true), gates.Bit(false)
+	expectedOut = [16]gates.Bit{0: gates.Bit(true), 1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true), 4: gates.Bit(true), 5: gates.Bit(true), 6: gates.Bit(true), 7: gates.Bit(true), 8: gates.Bit(true), 9: gates.Bit(true), 10: gates.Bit(true), 11: gates.Bit(true), 12: gates.Bit(true), 13: gates.Bit(true), 14: gates.Bit(true), 15: gates.Bit(true)} // Expected output: 1111111111111111
+	actualOut, _, _ = al.ALUChip(x, y, zx, nx, zy, ny, f, no)
+	if actualOut != expectedOut {
+		t.Errorf("Test case 3 failed: Expected ALUChip out = %v, got %v", expectedOut, actualOut)
+	}
+
+	// Test case 4
+	x = [16]gates.Bit{}
+	y = [16]gates.Bit{0: gates.Bit(true), 1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true), 4: gates.Bit(true), 5: gates.Bit(true), 6: gates.Bit(true), 7: gates.Bit(true), 8: gates.Bit(true), 9: gates.Bit(true), 10: gates.Bit(true), 11: gates.Bit(true), 12: gates.Bit(true), 13: gates.Bit(true), 14: gates.Bit(true), 15: gates.Bit(true)} // y = 1111111111111111
+	zx, nx, zy, ny, f, no = gates.Bit(false), gates.Bit(false), gates.Bit(true), gates.Bit(true), gates.Bit(false), gates.Bit(false)
+	expectedOut = [16]gates.Bit{} // Expected output: 0000000000000000
+	actualOut, _, _ = al.ALUChip(x, y, zx, nx, zy, ny, f, no)
+	if actualOut != expectedOut {
+		t.Errorf("Test case 4 failed: Expected ALUChip out = %v, got %v", expectedOut, actualOut)
+	}
+
+	// Test case 5
+	x = [16]gates.Bit{}
+	y = [16]gates.Bit{0: gates.Bit(true), 1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true), 4: gates.Bit(true), 5: gates.Bit(true), 6: gates.Bit(true), 7: gates.Bit(true), 8: gates.Bit(true), 9: gates.Bit(true), 10: gates.Bit(true), 11: gates.Bit(true), 12: gates.Bit(true), 13: gates.Bit(true), 14: gates.Bit(true), 15: gates.Bit(true)} // y = 1111111111111111
+	zx, nx, zy, ny, f, no = gates.Bit(true), gates.Bit(true), gates.Bit(false), gates.Bit(false), gates.Bit(false), gates.Bit(false)
+	expectedOut = [16]gates.Bit{0: gates.Bit(true), 1: gates.Bit(true), 2: gates.Bit(true), 3: gates.Bit(true), 4: gates.Bit(true), 5: gates.Bit(true), 6: gates.Bit(true), 7: gates.Bit(true), 8: gates.Bit(true), 9: gates.Bit(true), 10: gates.Bit(true), 11: gates.Bit(true), 12: gates.Bit(true), 13: gates.Bit(true), 14: gates.Bit(true), 15: gates.Bit(true)} // Expected output: 1111111111111111
+	actualOut, _, _ = al.ALUChip(x, y, zx, nx, zy, ny, f, no)
+	if actualOut != expectedOut {
+		t.Errorf("Test case 5 failed: Expected ALUChip out = %v, got %v", expectedOut, actualOut)
+	}
+
+}
